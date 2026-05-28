@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Пожми лапу, друг | Благотворительный фонд помощи животным</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background-color: #fef9f0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            flex-wrap: wrap;
+        }
+
+        .logo h1 {
+            font-size: 1.6rem;
+            color: #e67e22;
+            letter-spacing: 1px;
+        }
+
+        .logo p {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+
+        /* Навигация */
+        .nav-menu {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #2c3e2c;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-menu a:hover {
+            color: #e67e22;
+        }
+
+        /* Бургер-меню для мобильных */
+        .burger {
+            display: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #e67e22;
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: #e67e22;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #d35400;
+            transform: scale(1.02);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #e67e22;
+            color: #e67e22;
+        }
+
+        .btn-outline:hover {
+            background-color: #e67e22;
+            color: white;
+        }
+
+        /* Секции */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 40px;
+            color: #2c3e2c;
+        }
+
+        .section-title span {
+            color: #e67e22;
+        }
+
+        /* Баннер */
+        .hero {
+            background: linear-gradient(135deg, #fdf2e9 0%, #fae5d3 100%);
+            padding: 60px 0;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #2c3e2c;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #5d6d5d;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* Статистика */
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .stat-item {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #e67e22;
+        }
+
+        .stat-label {
+            color: #5d6d5d;
+        }
+
+        /* Карточки животных */
+        .animals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .animal-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .animal-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .animal-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .animal-info {
+            padding: 20px;
+        }
+
+        .animal-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: #2c3e2c;
+        }
+
+        .animal-age {
+            color: #e67e22;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .animal-desc {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .animal-status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .status-home {
+            background-color: #e8f5e9;
+            color: #4caf50;
+        }
+
+        .status-treatment {
+            background-color: #fff3e0;
+            color: #ff9800;
+        }
+
+        .btn-card {
+            display: block;
+            text-align: center;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: #e67e22;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .btn-card:hover {
+            background-color: #e67e22;
+            color: white;
+        }
+
+        /* Блок помощи */
+        .help-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .help-card {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .help-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .help-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .help-card h3 {
+            margin-bottom: 15px;
+            color: #2c3e2c;
+        }
+
+        .help-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* Новости */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .news-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .news-item h3 {
+            margin-bottom: 5px;
+            color: #2c3e2c;
+        }
+
+        .news-date {
+            color: #e67e22;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .news-link {
+            color: #e67e22;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* Контакты */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info, .contact-form {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* FAQ */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .faq-question {
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        /* Карта */
+        .map {
+            margin-top: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+        }
+
+        /* Кнопка наверх */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #e67e22;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background-color: #d35400;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 200;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .close-modal {
+            float: right;
+            font-size: 28px;
+            cursor: pointer;
+            color: #999;
+        }
+
+        /* Подвал */
+        footer {
+            background-color: #2c3e2c;
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #4a6e4a;
+            font-size: 0.8rem;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .burger {
+                display: block;
+            }
+            .nav-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+                padding: 20px 0;
+            }
+            .nav-menu.show {
+                display: flex;
+            }
+            .header-content {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="header-content">
+            <div class="logo">
+                <h1>🐾 ПОЖМИ ЛАПУ, ДРУГ</h1>
+                <p>Благотворительный фонд помощи бездомным животным</p>
+            </div>
+            <div class="burger" onclick="toggleMenu()">☰</div>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home">Главная</a>
+                <a href="#about">О нас</a>
+                <a href="#animals">Наши животные</a>
+                <a href="#help">Как помочь</a>
+                <a href="#news">Новости и отчёты</a>
+                <a href="#contacts">Контакты</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Главная -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Каждому нужен дом</h1>
+                    <p>Мы спасаем бездомных кошек и собак, лечим их и помогаем обрести любящую семью. Поддержите нас — вместе мы сможем больше!</p>
+                    <div class="hero-buttons">
+                        <a href="#help" class="btn btn-primary">❤️ Помочь</a>
+                        <a href="#animals" class="btn btn-outline">🐾 Взять питомца</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="images/sobaka.jpg" alt="Животные фонда">
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">187</div>
+                    <div class="stat-label">животных спасено</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">42</div>
+                    <div class="stat-label">ищут дом сейчас</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">35</div>
+                    <div class="stat-label">активных волонтёров</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О нас -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">О <span>нас</span></h2>
+            <div style="background: white; padding: 35px; border-radius: 15px; max-width: 850px; margin: 0 auto; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <p style="margin-bottom: 15px;">Фонд помощи бездомным животным «Пожми лапу, друг» создан в 2021 году в Санкт-Петербурге. Наша миссия — помощь бездомным кошкам и собакам в поиске новых домов и привлечение внимания к проблемам гуманного обращения с животными.</p>
+                <p style="margin-bottom: 15px;">Мы существуем исключительно на частные пожертвования. В штате фонда 4 сотрудника и около 35 волонтёров, которые ежедневно помогают животным: лечат, выгуливают, делают фото и ищут новых хозяев.</p>
+                <p><strong>Наши ценности: честность (прозрачные отчёты), ответственность (честно рассказываем о здоровье животных), открытость (вы можете приехать к нам) и доброта.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Наши животные -->
+    <section id="animals" style="background-color: #fef7e8;">
+        <div class="container">
+            <h2 class="section-title">Наши <span>животные</span></h2>
+            <div class="animals-grid">
+                <div class="animal-card">
+                    <img src="images/Richard.jpg" alt="Собака Ричард">
+                    <div class="animal-info">
+                        <h3>Ричард</h3>
+                        <div class="animal-age">Такса, 2 года</div>
+                        <div class="animal-status status-home">🏠 Ищет дом</div>
+                        <p class="animal-desc">Умный, любопытный, немного упрямый, знает базовые команды. Обожает длительные прогулки.</p>
+                        <a href="#" class="btn-card">Хочу забрать →</a>
+                    </div>
+                </div>
+                <div class="animal-card">
+                    <img src="images/Figi.png" alt="Собака Фиджи">
+                    <div class="animal-info">
+                        <h3>Фиджи</h3>
+                        <div class="animal-age">Джек-рассел-терьер, 3 года</div>
+                        <div class="animal-status status-home">🏠 Ищет дом</div>
+                        <p class="animal-desc">Добрый, умный, знает команды. Ладит с детьми и другими собаками.</p>
+                        <a href="#" class="btn-card">Хочу забрать →</a>
+                    </div>
+                </div>
+                <div class="animal-card">
+                    <img src="images/Melissa.jpg" alt="Кошка Мелисса">
+                    <div class="animal-info">
+                        <h3>Мелисса</h3>
+                        <div class="animal-age">Британская короткошёрстная, 2 года</div>
+                        <div class="animal-status status-home">🏠 Ищет дом</div>
+                        <p class="animal-desc">Спокойная, нежная, любит спать на подоконнике.</p>
+                        <a href="#" class="btn-card">Хочу забрать →</a>
+                    </div>
+                </div>
+                <div class="animal-card">
+                    <img src="images/Dvornyaga.jpg" alt="Собака Рекс">
+                    <div class="animal-info">
+                        <h3>Рекс</h3>
+                        <div class="animal-age">Беспородная, 1.5 года</div>
+                        <div class="animal-status status-treatment">💊 На лечении</div>
+                        <p class="animal-desc">Энергичный, игривый, проходит курс реабилитации после травмы.</p>
+                        <a href="#" class="btn-card">Поддержать →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как помочь -->
+    <section id="help">
+        <div class="container">
+            <h2 class="section-title">Как <span>помочь</span></h2>
+            <div class="help-grid">
+                <div class="help-card">
+                    <div class="help-icon">💰</div>
+                    <h3>Пожертвовать</h3>
+                    <p>Любая сумма важна. Средства идут на корм, лечение и содержание животных.</p>
+                    <a href="#" class="btn btn-primary" onclick="showModal()">Пожертвовать</a>
+                </div>
+                <div class="help-card">
+                    <div class="help-icon">🤝</div>
+                    <h3>Волонтёрство</h3>
+                    <p>Помогайте с выгулом, лечением, фотосъёмкой или административной работой.</p>
+                    <a href="#contacts" class="btn btn-outline">Заполнить анкету</a>
+                </div>
+                <div class="help-card">
+                    <div class="help-icon">🍖</div>
+                    <h3>Корм и лекарства</h3>
+                    <p>Сухой и влажный корм, крупы, наполнитель, пелёнки — всё в помощь.</p>
+                    <a href="#contacts" class="btn btn-outline">Узнать адрес</a>
+                </div>
+                <div class="help-card">
+                    <div class="help-icon">📢</div>
+                    <h3>Репост</h3>
+                    <p>Расскажите о нас друзьям — это бесплатно, но очень эффективно.</p>
+                    <a href="#" class="btn btn-outline">Поделиться</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Новости и отчёты -->
+    <section id="news" style="background-color: #fef7e8;">
+        <div class="container">
+            <h2 class="section-title">Новости и <span>отчёты</span></h2>
+            <div class="news-list">
+                <div class="news-item">
+                    <h3>📊 Отчёт за апрель 2026 года</h3>
+                    <div class="news-date">15 мая 2026</div>
+                    <p>Собрано 67 500 рублей. Потрачено: лечение Барсика (18 000₽), корм (25 000₽), стерилизация (14 500₽), аренда помещения (10 000₽).</p>
+                    <a href="#" class="news-link">Читать подробный отчёт →</a>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">10 мая 2026</div>
+                    <h3>🐕 У Джесси появился дом!</h3>
+                    <p>Нашу Джесси забрала замечательная семья из Московского района. Спасибо всем, кто помогал и поддерживал!</p>
+                </div>
+                <div class="news-item">
+                    <div class="news-date">25 апреля 2026</div>
+                    <h3>🏆 Благотворительная ярмарка прошла с успехом</h3>
+                    <p>В прошедшую субботу мы провели благотворительную ярмарку. Собрали 34 000 рублей на лекарства для Рекса.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+        <div class="container">
+            <h2 class="section-title">Наши <span>контакты</span></h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Свяжитесь с нами</h3>
+                    <p><strong>📍 Адрес:</strong> г. Санкт-Петербург, ул. Крыленко, д. 23</p>
+                    <p><strong>📞 Телефон:</strong> +7 (812) 456-78-90</p>
+                    <p><strong>✉️ Email:</strong> info@pogmilapu.ru</p>
+                    <p><strong>🕐 График:</strong> Пн-Вс с 10:00 до 19:00</p>
+                    <p><strong>💳 Реквизиты для помощи:</strong><br>
+                    Сбербанк: 4276 9876 5432 1098 (Анна В.)<br>
+                    ЮMoney: 410012345678901</p>
+                </div>
+                <div class="contact-form">
+                    <h3>Написать нам</h3>
+                    <form action="https://formspree.io/f/xvgpzqak" method="POST">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Ваше имя" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Ваш e-mail" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Ваше сообщение..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Отправить</button>
+                    </form>
+                </div>
+            </div>
+            <div class="map">
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=30.335099,59.931058&z=12" allowfullscreen></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="background-color: #fef7e8;">
+        <div class="container">
+            <h2 class="section-title">Часто задаваемые <span>вопросы</span></h2>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">❓ Как забрать животное из фонда?</div>
+                    <p>Нужно заполнить анкету на нашем сайте, пройти небольшое собеседование с куратором и подписать договор ответственного содержания. Все условия обсуждаются индивидуально.</p>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">❓ Можно ли приехать познакомиться с животным до оформления?</div>
+                    <p>Да, мы всегда рады гостям! Вы можете приехать в приют в любое удобное время в часы работы и провести время с понравившимся питомцем.</p>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">❓ Как я могу проверить, что мои пожертвования идут на помощь животным?</div>
+                    <p>Мы ежемесячно публикуем подробные финансовые отчёты в разделе «Новости и отчёты». Каждая статья расходов документирована чеками.</p>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">❓ Могу ли я помочь, если нет денег, но есть свободное время?</div>
+                    <p>Конечно! Волонтёрская помощь всегда нужна: выгул, уборка, фотосъёмка, помощь в соцсетях. Заполните форму в разделе «Контакты», и мы свяжемся с вами.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Модальное окно для пожертвований -->
+<div id="donateModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <h3 style="margin-bottom: 20px;">💝 Спасибо за поддержку!</h3>
+        <p>Вы можете перевести пожертвование по следующим реквизитам:</p>
+        <p><strong>Сбербанк:</strong> 4276 9876 5432 1098 (Лев П..)</p>
+        <p><strong>ЮMoney:</strong> 410012345678901</p>
+        <p><strong>По QR-коду:</strong> (доступно в приюте)</p>
+        <button class="btn btn-primary" onclick="closeModal()" style="margin-top: 15px;">Закрыть</button>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🐾 ПОЖМИ ЛАПУ, ДРУГ</h4>
+                <p>Помогаем животным найти семью с 2021 года</p>
+            </div>
+            <div class="footer-section">
+                <h4>Быстрые ссылки</h4>
+                <p><a href="#help" style="color:#e67e22;">Помочь</a></p>
+                <p><a href="#animals" style="color:#e67e22;">Взять питомца</a></p>
+            </div>
+            <div class="footer-section social-links">
+                <h4>Мы в соцсетях</h4>
+                <a href="#">VK</a>
+                <a href="#">Telegram</a>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Благотворительный фонд «Пожми лапу, друг». Все права защищены.
+        </div>
+    </div>
+</footer>
+
+<a href="#" class="scroll-top" id="scrollTop">↑</a>
+
+<script>
+    function toggleMenu() {
+        document.getElementById('navMenu').classList.toggle('show');
+    }
+
+    function showModal() {
+        document.getElementById('donateModal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('donateModal').style.display = 'none';
+    }
+
+    window.onclick = function(event) {
+        let modal = document.getElementById('donateModal');
+        if (event.target == modal) {
+            modal.style.display = 'none';
+        }
+    }
+
+    window.onscroll = function() {
+        let btn = document.getElementById('scrollTop');
+        if (window.scrollY > 300) {
+            btn.classList.add('show');
+        } else {
+            btn.classList.remove('show');
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            let target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+                if (document.getElementById('navMenu').classList.contains('show')) {
+                    toggleMenu();
+                }
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
